@@ -6,6 +6,10 @@ const pool = new Pool({ connectionString: process.env.DATABASE_URL, ssl: process
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
 app.use(express.json({ limit: '100kb' }));
 app.use(express.static(path.join(__dirname, 'public')));
+app.get('/healthz', async (req,res) => {
+  try { await pool.query('SELECT 1'); res.status(200).send('ok'); }
+  catch(e) { res.status(503).send('database not ready'); }
+});
 app.get('/api/health', async (req,res) => {
   try { await pool.query('SELECT 1'); res.json({ok:true}); }
   catch(e) { res.status(503).json({ok:false,error:'Database not ready'}); }
