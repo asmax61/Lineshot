@@ -1,4 +1,4 @@
-const names=['Bonnet noir','Bonnet gris','Bonnet blanc'];let cart={};
+const names=['Bonnet noir','Bonnet gris','Bonnet anthracite'];let cart={};
 const $=id=>document.getElementById(id);const count=()=>Object.values(cart).reduce((a,b)=>a+b,0);const total=()=>count()*30;
 function render(){ $('cart-count').textContent=count();$('cart-total').textContent=total()+' $';$('form-total').textContent=total()+' $ CAD';$('cart-items').innerHTML=names.filter(n=>cart[n]).map(n=>'<div class="cart-row"><span>'+n+' × '+cart[n]+'</span><span>'+cart[n]*30+' $ <button data-remove="'+n+'">−</button> <button data-add="'+n+'">+</button></span></div>').join('')||'<p style="color:#999;font-size:13px">Ton panier est vide.</p>'; }
 function openCart(){ $('drawer').classList.add('open');$('overlay').classList.add('show');}function closeCart(){ $('drawer').classList.remove('open');$('overlay').classList.remove('show');}
