@@ -3,10 +3,10 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "start": "node server.js"
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
   },
-  "dependencies": {
-    "express": "^4.21.2",
-    "pg": "^8.13.1"
+  "devDependencies": {
+    "wrangler": "^4.0.0"
   }
 }
